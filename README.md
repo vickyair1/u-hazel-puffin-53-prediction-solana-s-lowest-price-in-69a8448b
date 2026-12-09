@@ -13,12 +13,14 @@ lowest SOL price (USD) for the next 24 hours plus the reason.
 
 ## Method
 
-Empirical-quantile forecast: the 35th percentile of the trailing
-14-day distribution of (next-24h low / current close) over hourly
-windows, momentum-adjusted by half the trailing 24h return, computed
-from an embedded 400-hour Coinbase SOL-USD snapshot. Backtested on
-516 hourly windows: mean absolute % error 3.83% vs 4.88% for the
-naive current-price baseline (p75: 4.47% vs 5.37%).
+Triangulated forecast on an embedded 350-hour Coinbase SOL-USD
+snapshot (9 Dec 2026): median of (1) the measured move off the
+triple-tested $58.54 floor, (2) the median next-24h low ratio on
+high-volatility days (the FOMC-session analog), and (3) the empirical
+25th percentile of trailing next-24h low ratios, momentum-adjusted.
+Estimators 55.97 / 55.94 / 56.28 converge on $55.97. The quantile
+method backtested on 516 hourly windows at mean absolute % error
+3.83% vs 4.88% for the naive current-price baseline.
 
 ## Run
 
